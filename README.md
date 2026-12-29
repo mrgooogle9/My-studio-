@@ -105,6 +105,7 @@ dialog::backdrop{background:#02030ad9}
 @keyframes up{from{transform:scaleY(.1)}}
 @keyframes burst{from{transform:scale(.1);opacity:1}to{transform:scale(3);opacity:0}}
 @keyframes cuts{0%,32%{background:#002fa7}33%,65%{background:#3f6bff}66%,to{background:#001a66}}
+header{padding-bottom:1.2rem}
 </style>
 </head>
 <body>
@@ -113,10 +114,10 @@ dialog::backdrop{background:#02030ad9}
 <a class="btn" href="#contact">Contact</a>
 <button class="btn alt" id="mb" aria-expanded="false">Menu</button>
 <nav id="menu" hidden><a href="#services">Services</a><a href="#work">Work</a><a href="#process">How it works</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#careers">Careers</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a></nav>
+<div id="clock" style="position:absolute;bottom:3px;right:5vw;font-size:.7rem;line-height:1;color:#9db4ff;font-variant-numeric:tabular-nums"></div>
 </header>
 
 <main id="main">
-<div id="clock" style="text-align:center;padding:.45rem;background:#0a1238;font-weight:600;color:#9db4ff;font-variant-numeric:tabular-nums"></div>
 <section class="hero blue" id="home">
 <div>
 <h1>We create. We design. We build.</h1>
@@ -244,7 +245,7 @@ const show=c=>{if(!c)return;const n=c.querySelector("b").textContent;$("dt").tex
 $("list").addEventListener("click",e=>show(e.target.closest(".card")));
 $("list").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(e.target.closest(".card"))}});
 $("dx").onclick=()=>$("demo").close();
-const tick=()=>{const d=new Date();$("clock").textContent=d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"})+"  •  "+d.toLocaleTimeString()};tick();setInterval(tick,1000);
+const tick=()=>{const d=new Date();$("clock").textContent=d.toLocaleDateString(undefined,{weekday:"short"})+" "+d.getDate()+" • "+d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})};tick();setInterval(tick,1000);
 </script>
 </body>
 </html>
